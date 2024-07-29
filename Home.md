@@ -106,4 +106,10 @@ localhost                  : ok=0    changed=0    unreachable=0    failed=0    s
 EXIT NOTICE [Playbook execution success] **************************************
 
 ```
-
+# Acceder a las contrasenas almacenadas
+```shell
+grep admin_pass /etc/openstack_deploy/user_secrets.yml
+heat_stack_domain_admin_password: <redacted>
+keystone_auth_admin_password: <redacted>
+radosgw_admin_password: <redacted>
+```
