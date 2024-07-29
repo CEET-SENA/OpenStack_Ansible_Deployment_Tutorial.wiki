@@ -29,23 +29,30 @@ reboot
 ```
 
 # 2. Bootstrap Ansible con los roles requeridos
-Clonar el repositorio de openstack-ansible
 
 ```shell
+# Clonar el repositorio de openstack-ansible
 git clone https://opendev.org/openstack/openstack-ansible \
     /opt/openstack-ansible
 cd /opt/openstack-ansible
 ```
-
+```shell
+# Buscar la ultima version estable
+git checkout master
+git describe --abbrev=0 --tags
+```
 # 3. Bootstrap la configuración All-In-One (AIO)
 
 ```shell
-
+# Correr el bootstrap ansible
+scripts/bootstrap-ansible.sh
 ```
 
 # 4. Correr los playbooks
-
 ```shell
-
+cd /opt/openstack-ansible/playbooks
+openstack-ansible setup-hosts.yml
+openstack-ansible setup-infrastructure.yml
+openstack-ansible setup-openstack.yml
 ```
 
