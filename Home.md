@@ -130,14 +130,14 @@ EXIT NOTICE [Playbook execution success] **************************************
 ```
 # 7. Interactuar con Horizon
 
-
-![Screenshot from 2024-07-29 20-55-17](https://github.com/user-attachments/assets/35d67b32-a046-41ea-bfb7-097cad051d79)
-![Screenshot from 2024-07-29 20-55-36](https://github.com/user-attachments/assets/88db23e7-b1c7-4765-ab00-899409e7f0b8)
-
 ```shell
 # Escribir en el navegador preferido la ip
 http://192.168.0.4
 ```
+
+![Screenshot from 2024-07-29 20-55-17](https://github.com/user-attachments/assets/35d67b32-a046-41ea-bfb7-097cad051d79)
+![Screenshot from 2024-07-29 20-55-36](https://github.com/user-attachments/assets/88db23e7-b1c7-4765-ab00-899409e7f0b8)
+
 # 8. Verificar la nube OpenStack-Ansible
 ```shell
 # Pasos para verificar la operacion de OpenStack API y su consola de administrador.
