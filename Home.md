@@ -124,12 +124,21 @@ aio1                       : ok=5    changed=0    unreachable=0    failed=0    s
 aio1-galera-container-2e752cdb : ok=67   changed=2    unreachable=0    failed=0    skipped=31   rescued=0    ignored=0   
 
 
-
 EXIT NOTICE [Playbook execution success] **************************************
 ===============================================================================
 
 ```
-# 7. Verificar la nube OpenStack-Ansible
+# 7. Interactuar con Horizon
+
+
+![Screenshot from 2024-07-29 20-55-17](https://github.com/user-attachments/assets/35d67b32-a046-41ea-bfb7-097cad051d79)
+![Screenshot from 2024-07-29 20-55-36](https://github.com/user-attachments/assets/88db23e7-b1c7-4765-ab00-899409e7f0b8)
+
+```shell
+# Escribir en el navegador preferido la ip
+http://192.168.0.4
+```
+# 8. Verificar la nube OpenStack-Ansible
 ```shell
 # Pasos para verificar la operacion de OpenStack API y su consola de administrador.
 root@aio1:/home/lfarizav# lxc-attach -n `lxc-ls -1 | grep utility | head -n 1`
