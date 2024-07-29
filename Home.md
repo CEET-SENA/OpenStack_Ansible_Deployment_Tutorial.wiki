@@ -88,5 +88,22 @@ aio1-utility-container-71859c47 : ok=59   changed=30   unreachable=0    failed=0
 EXIT NOTICE [Playbook execution success] **************************************
 
 openstack-ansible setup-openstack.yml
+PLAY RECAP *************************************************************************************************************************************************************************************************
+aio1                       : ok=337  changed=156  unreachable=0    failed=0    skipped=234  rescued=0    ignored=0   
+aio1-cinder-api-container-861a966d : ok=148  changed=70   unreachable=0    failed=0    skipped=85   rescued=0    ignored=0   
+aio1-glance-container-10dc7c54 : ok=103  changed=47   unreachable=0    failed=0    skipped=63   rescued=0    ignored=0   
+aio1-horizon-container-ae5d031e : ok=72   changed=35   unreachable=0    failed=0    skipped=24   rescued=0    ignored=0   
+aio1-keystone-container-14e843d4 : ok=170  changed=81   unreachable=0    failed=0    skipped=78   rescued=0    ignored=0   
+aio1-neutron-ovn-northd-container-86e18389 : ok=57   changed=28   unreachable=0    failed=0    skipped=89   rescued=0    ignored=0   
+aio1-neutron-server-container-b61d84fe : ok=111  changed=52   unreachable=0    failed=0    skipped=70   rescued=0    ignored=0   
+aio1-nova-api-container-8667cd08 : ok=174  changed=77   unreachable=0    failed=0    skipped=78   rescued=0    ignored=0   
+aio1-placement-container-9b411a4d : ok=94   changed=43   unreachable=0    failed=0    skipped=36   rescued=0    ignored=0   
+aio1-utility-container-71859c47 : ok=121  changed=44   unreachable=0    failed=0    skipped=91   rescued=0    ignored=0   
+localhost                  : ok=0    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+
+
+EXIT NOTICE [Playbook execution success] **************************************
+
 ```
 
