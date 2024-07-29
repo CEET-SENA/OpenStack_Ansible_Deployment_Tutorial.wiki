@@ -21,11 +21,22 @@ Los pasos son tomados de la pagina de OpenStack en el enlace https://docs.openst
 
 # 1. Preparar el host
 
+Si utilizas Ubuntu o Debian
+
+```shell
 # Ubuntu / Debian
 apt-get update
 apt-get dist-upgrade
 reboot
-
+```
+Si utilizas CentOS / Rocky Linux
+```shell
+dnf upgrade
+dnf install git-core
+systemctl stop firewalld
+systemctl mask firewalld
+reboot
+```
 # 2. Bootstrap Ansible con los roles requeridos
 
 # 3. Bootstrap la configuración All-In-One (AIO)
