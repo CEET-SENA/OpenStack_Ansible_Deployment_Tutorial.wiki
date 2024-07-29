@@ -15,3 +15,5 @@
 # Author
 **Luis Felipe Ariza Vesga** (larizav@sena.edu.co)
 # Descripción
+Este tutorial indica los pasos a seguir para instalar OpenStack_Ansible sobre Ubuntu 22.04 Server. Recordemos que la version 2024.2 solo es compatible con Debian 12 (bookworm), Ubuntu 22.04 (Jammy Jellyfish), CentOS 9 Stream, y sus derivaciones de CentOS Stream/RHEL tales como Rocky Linux.
+Los pasos son tomados de la pagina de OpenStack en el siguiente enlace: https://docs.openstack.org/openstack-ansible/latest/user/aio/quickstart.html
