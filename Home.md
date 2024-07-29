@@ -52,7 +52,41 @@ scripts/bootstrap-ansible.sh
 ```shell
 cd /opt/openstack-ansible/playbooks
 openstack-ansible setup-hosts.yml
+PLAY RECAP *************************************************************************************************************************************************************************************************
+aio1                       : ok=227  changed=97   unreachable=0    failed=0    skipped=119  rescued=0    ignored=0   
+aio1-cinder-api-container-861a966d : ok=102  changed=54   unreachable=0    failed=0    skipped=35   rescued=0    ignored=0   
+aio1-galera-container-2e752cdb : ok=102  changed=54   unreachable=0    failed=0    skipped=35   rescued=0    ignored=0   
+aio1-glance-container-10dc7c54 : ok=102  changed=54   unreachable=0    failed=0    skipped=35   rescued=0    ignored=0   
+aio1-horizon-container-ae5d031e : ok=102  changed=54   unreachable=0    failed=0    skipped=35   rescued=0    ignored=0   
+aio1-keystone-container-14e843d4 : ok=102  changed=54   unreachable=0    failed=0    skipped=35   rescued=0    ignored=0   
+aio1-memcached-container-a932c3a2 : ok=102  changed=54   unreachable=0    failed=0    skipped=35   rescued=0    ignored=0   
+aio1-neutron-ovn-northd-container-86e18389 : ok=102  changed=54   unreachable=0    failed=0    skipped=35   rescued=0    ignored=0   
+aio1-neutron-server-container-b61d84fe : ok=102  changed=54   unreachable=0    failed=0    skipped=35   rescued=0    ignored=0   
+aio1-nova-api-container-8667cd08 : ok=102  changed=54   unreachable=0    failed=0    skipped=35   rescued=0    ignored=0   
+aio1-placement-container-9b411a4d : ok=102  changed=54   unreachable=0    failed=0    skipped=35   rescued=0    ignored=0   
+aio1-rabbit-mq-container-d977b0a1 : ok=102  changed=54   unreachable=0    failed=0    skipped=35   rescued=0    ignored=0   
+aio1-repo-container-91b94d85 : ok=102  changed=54   unreachable=0    failed=0    skipped=35   rescued=0    ignored=0   
+aio1-utility-container-71859c47 : ok=105  changed=55   unreachable=0    failed=0    skipped=35   rescued=0    ignored=0   
+localhost                  : ok=33   changed=20   unreachable=0    failed=0    skipped=12   rescued=0    ignored=0   
+
+
+
+EXIT NOTICE [Playbook execution success] **************************************
+
 openstack-ansible setup-infrastructure.yml
+
+PLAY RECAP *************************************************************************************************************************************************************************************************
+aio1                       : ok=75   changed=40   unreachable=0    failed=0    skipped=51   rescued=0    ignored=0   
+aio1-galera-container-2e752cdb : ok=75   changed=38   unreachable=0    failed=0    skipped=23   rescued=0    ignored=0   
+aio1-memcached-container-a932c3a2 : ok=18   changed=12   unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+aio1-rabbit-mq-container-d977b0a1 : ok=65   changed=36   unreachable=0    failed=0    skipped=23   rescued=0    ignored=0   
+aio1-repo-container-91b94d85 : ok=66   changed=36   unreachable=0    failed=0    skipped=40   rescued=0    ignored=0   
+aio1-utility-container-71859c47 : ok=59   changed=30   unreachable=0    failed=0    skipped=22   rescued=0    ignored=0   
+
+
+
+EXIT NOTICE [Playbook execution success] **************************************
+
 openstack-ansible setup-openstack.yml
 ```
 
