@@ -113,22 +113,7 @@ heat_stack_domain_admin_password: <redacted>
 keystone_auth_admin_password: <redacted>
 radosgw_admin_password: <redacted>
 ```
-# 6. Instrucciones cuando se reinicia la nube openstack-ansible
-
-```shell
-root@aio1:/home/lfarizav# cd /opt/openstack-ansible/playbooks
-root@aio1:/opt/openstack-ansible/playbooks# openstack-ansible -e galera_ignore_cluster_state=true galera-install.yml
-
-PLAY RECAP *************************************************************************************************************************************************************************************************
-aio1                       : ok=5    changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
-aio1-galera-container-2e752cdb : ok=67   changed=2    unreachable=0    failed=0    skipped=31   rescued=0    ignored=0   
-
-
-EXIT NOTICE [Playbook execution success] **************************************
-===============================================================================
-
-```
-# 7. Interactuar con Horizon
+# 6. Interactuar con Keystone usando las credenciales obtenidas anteriormente
 
 ```shell
 # Escribir en el navegador preferido la ip
@@ -209,5 +194,20 @@ root@aio1-utility-container-71859c47:/# openstack image list
 | 91e377f9-7573-4b47-b900-8b9d25f2d70c | ubuntu server 2204 | queued |
 +--------------------------------------+--------------------+--------+
 root@aio1-utility-container-71859c47:/# 
+```
+# Instrucciones cuando se reinicia la nube openstack-ansible
+
+```shell
+root@aio1:/home/lfarizav# cd /opt/openstack-ansible/playbooks
+root@aio1:/opt/openstack-ansible/playbooks# openstack-ansible -e galera_ignore_cluster_state=true galera-install.yml
+
+PLAY RECAP *************************************************************************************************************************************************************************************************
+aio1                       : ok=5    changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+aio1-galera-container-2e752cdb : ok=67   changed=2    unreachable=0    failed=0    skipped=31   rescued=0    ignored=0   
+
+
+EXIT NOTICE [Playbook execution success] **************************************
+===============================================================================
+
 ```
 
