@@ -21,6 +21,11 @@ Los pasos son tomados de la pagina de OpenStack en el enlace https://docs.openst
 
 # 1. Preparar el host
 
+# Ubuntu / Debian
+apt-get update
+apt-get dist-upgrade
+reboot
+
 # 2. Bootstrap Ansible con los roles requeridos
 
 # 3. Bootstrap la configuración All-In-One (AIO)
