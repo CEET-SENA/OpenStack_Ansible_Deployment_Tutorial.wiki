@@ -113,7 +113,7 @@ heat_stack_domain_admin_password: <redacted>
 keystone_auth_admin_password: <redacted>
 radosgw_admin_password: <redacted>
 ```
-#6. Verificar la nube OpenStack-Ansible
+# 6. Verificar la nube OpenStack-Ansible
 ```shell
 # Pasos para verificar la operacion de OpenStack API y su consola de administrador.
 root@aio1:/home/lfarizav# lxc-attach -n `lxc-ls -1 | grep utility | head -n 1`
