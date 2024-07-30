@@ -210,4 +210,203 @@ EXIT NOTICE [Playbook execution success] **************************************
 ===============================================================================
 
 ```
-
+# Creacion de flavors adicionales
+```shell
+lfarizav@aio1:~$ sudo su
+root@aio1:/home/lfarizav# lxc-attach -n `lxc-ls -1 | grep utility | head -n 1`
+root@aio1-utility-container-71859c47:/# . ~/openrc
+root@aio1-utility-container-71859c47:/# openstack user list --domain default
++----------------------------------+-----------+
+| ID                               | Name      |
++----------------------------------+-----------+
+| 880fb663194e4c1a920640326ecaddc6 | admin     |
+| b69088e22867400eba9936656e0573af | placement |
+| 53e6f93cad0b4f33a8ed7241c2cd84ac | glance    |
+| a307cae2f1c2432ab90faa32a27b319d | cinder    |
+| df5f74bc756c4eb8b0339491a96892c2 | nova      |
+| fb78830373ad461599d2ef4a3138975f | neutron   |
++----------------------------------+-----------+
+root@aio1-utility-container-71859c47:/# openstack flavor create  Tiny --id 3     --ram 512 --disk 1 --vcpus 1
++----------------------------+-------+
+| Field                      | Value |
++----------------------------+-------+
+| OS-FLV-DISABLED:disabled   | False |
+| OS-FLV-EXT-DATA:ephemeral  | 0     |
+| description                | None  |
+| disk                       | 1     |
+| id                         | 3     |
+| name                       | Tiny  |
+| os-flavor-access:is_public | True  |
+| properties                 |       |
+| ram                        | 512   |
+| rxtx_factor                | 1.0   |
+| swap                       | 0     |
+| vcpus                      | 1     |
++----------------------------+-------+
+root@aio1-utility-container-71859c47:/# openstack flavor create Xlarge --id 7  --ram 16384 --disk 160 --vcpus 8
++----------------------------+--------+
+| Field                      | Value  |
++----------------------------+--------+
+| OS-FLV-DISABLED:disabled   | False  |
+| OS-FLV-EXT-DATA:ephemeral  | 0      |
+| description                | None   |
+| disk                       | 160    |
+| id                         | 7      |
+| name                       | Xlarge |
+| os-flavor-access:is_public | True   |
+| properties                 |        |
+| ram                        | 16384  |
+| rxtx_factor                | 1.0    |
+| swap                       | 0      |
+| vcpus                      | 8      |
++----------------------------+--------+
+root@aio1-utility-container-71859c47:/# openstack flavor create Large --id 6  --ram 8192 --disk 80 --vcpus 4
++----------------------------+-------+
+| Field                      | Value |
++----------------------------+-------+
+| OS-FLV-DISABLED:disabled   | False |
+| OS-FLV-EXT-DATA:ephemeral  | 0     |
+| description                | None  |
+| disk                       | 80    |
+| id                         | 6     |
+| name                       | Large |
+| os-flavor-access:is_public | True  |
+| properties                 |       |
+| ram                        | 8192  |
+| rxtx_factor                | 1.0   |
+| swap                       | 0     |
+| vcpus                      | 4     |
++----------------------------+-------+
+root@aio1-utility-container-71859c47:/#  openstack flavor create Medium --id 5  --ram 4096 --disk 40 --vcpus 2
++----------------------------+--------+
+| Field                      | Value  |
++----------------------------+--------+
+| OS-FLV-DISABLED:disabled   | False  |
+| OS-FLV-EXT-DATA:ephemeral  | 0      |
+| description                | None   |
+| disk                       | 40     |
+| id                         | 5      |
+| name                       | Medium |
+| os-flavor-access:is_public | True   |
+| properties                 |        |
+| ram                        | 4096   |
+| rxtx_factor                | 1.0    |
+| swap                       | 0      |
+| vcpus                      | 2      |
++----------------------------+--------+
+root@aio1-utility-container-71859c47:/#  openstack flavor create Small --id 4   --ram 2048 --disk 20 --vcpus 1
++----------------------------+-------+
+| Field                      | Value |
++----------------------------+-------+
+| OS-FLV-DISABLED:disabled   | False |
+| OS-FLV-EXT-DATA:ephemeral  | 0     |
+| description                | None  |
+| disk                       | 20    |
+| id                         | 4     |
+| name                       | Small |
+| os-flavor-access:is_public | True  |
+| properlfarizav@aio1:~$ sudo su
+root@aio1:/home/lfarizav# lxc-attach -n `lxc-ls -1 | grep utility | head -n 1`
+root@aio1-utility-container-71859c47:/# . ~/openrc
+root@aio1-utility-container-71859c47:/# openstack user list --domain default
++----------------------------------+-----------+
+| ID                               | Name      |
++----------------------------------+-----------+
+| 880fb663194e4c1a920640326ecaddc6 | admin     |
+| b69088e22867400eba9936656e0573af | placement |
+| 53e6f93cad0b4f33a8ed7241c2cd84ac | glance    |
+| a307cae2f1c2432ab90faa32a27b319d | cinder    |
+| df5f74bc756c4eb8b0339491a96892c2 | nova      |
+| fb78830373ad461599d2ef4a3138975f | neutron   |
++----------------------------------+-----------+
+root@aio1-utility-container-71859c47:/# openstack flavor create  Tiny --id 3     --ram 512 --disk 1 --vcpus 1
++----------------------------+-------+
+| Field                      | Value |
++----------------------------+-------+
+| OS-FLV-DISABLED:disabled   | False |
+| OS-FLV-EXT-DATA:ephemeral  | 0     |
+| description                | None  |
+| disk                       | 1     |
+| id                         | 3     |
+| name                       | Tiny  |
+| os-flavor-access:is_public | True  |
+| properties                 |       |
+| ram                        | 512   |
+| rxtx_factor                | 1.0   |
+| swap                       | 0     |
+| vcpus                      | 1     |
++----------------------------+-------+
+root@aio1-utility-container-71859c47:/# openstack flavor create Xlarge --id 7  --ram 16384 --disk 160 --vcpus 8
++----------------------------+--------+
+| Field                      | Value  |
++----------------------------+--------+
+| OS-FLV-DISABLED:disabled   | False  |
+| OS-FLV-EXT-DATA:ephemeral  | 0      |
+| description                | None   |
+| disk                       | 160    |
+| id                         | 7      |
+| name                       | Xlarge |
+| os-flavor-access:is_public | True   |
+| properties                 |        |
+| ram                        | 16384  |
+| rxtx_factor                | 1.0    |
+| swap                       | 0      |
+| vcpus                      | 8      |
++----------------------------+--------+
+root@aio1-utility-container-71859c47:/# openstack flavor create Large --id 6  --ram 8192 --disk 80 --vcpus 4
++----------------------------+-------+
+| Field                      | Value |
++----------------------------+-------+
+| OS-FLV-DISABLED:disabled   | False |
+| OS-FLV-EXT-DATA:ephemeral  | 0     |
+| description                | None  |
+| disk                       | 80    |
+| id                         | 6     |
+| name                       | Large |
+| os-flavor-access:is_public | True  |
+| properties                 |       |
+| ram                        | 8192  |
+| rxtx_factor                | 1.0   |
+| swap                       | 0     |
+| vcpus                      | 4     |
++----------------------------+-------+
+root@aio1-utility-container-71859c47:/#  openstack flavor create Medium --id 5  --ram 4096 --disk 40 --vcpus 2
++----------------------------+--------+
+| Field                      | Value  |
++----------------------------+--------+
+| OS-FLV-DISABLED:disabled   | False  |
+| OS-FLV-EXT-DATA:ephemeral  | 0      |
+| description                | None   |
+| disk                       | 40     |
+| id                         | 5      |
+| name                       | Medium |
+| os-flavor-access:is_public | True   |
+| properties                 |        |
+| ram                        | 4096   |
+| rxtx_factor                | 1.0    |
+| swap                       | 0      |
+| vcpus                      | 2      |
++----------------------------+--------+
+root@aio1-utility-container-71859c47:/#  openstack flavor create Small --id 4   --ram 2048 --disk 20 --vcpus 1
++----------------------------+-------+
+| Field                      | Value |
++----------------------------+-------+
+| OS-FLV-DISABLED:disabled   | False |
+| OS-FLV-EXT-DATA:ephemeral  | 0     |
+| description                | None  |
+| disk                       | 20    |
+| id                         | 4     |
+| name                       | Small |
+| os-flavor-access:is_public | True  |
+| properties                 |       |
+| ram                        | 2048  |
+| rxtx_factor                | 1.0   |
+| swap                       | 0     |
+| vcpus                      | 1     |
++----------------------------+-------+ties                 |       |
+| ram                        | 2048  |
+| rxtx_factor                | 1.0   |
+| swap                       | 0     |
+| vcpus                      | 1     |
++----------------------------+-------+
+```
