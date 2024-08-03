@@ -1,4 +1,1 @@
-Wiki creada por Luis Felipe Ariza Vesga
-lfarizav@unal.edu.co
-lfarizav@gmail.com
-larizav@sena.edu.co
+Wiki creada por Luis Felipe Ariza Vesga con amor ❤️ en el CEET.
