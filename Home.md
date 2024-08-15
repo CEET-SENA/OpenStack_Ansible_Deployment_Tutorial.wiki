@@ -410,3 +410,90 @@ root@aio1-utility-container-71859c47:/#  openstack flavor create Small --id 4   
 | vcpus                      | 1     |
 +----------------------------+-------+
 ```
+#Crear una instancia con un volumen bootable
+```shell
+root@aio1-utility-container-677f5c55:/# openstack server create --image Ubuntu_24.04_server   --nic net-id=f51c117f-8a6d-4757-a3d6-bcbd49867967   --flavor 7 server
++--------------------------------------+------------------------------------------------------------+
+| Field                                | Value                                                      |
++--------------------------------------+------------------------------------------------------------+
+| OS-DCF:diskConfig                    | MANUAL                                                     |
+| OS-EXT-AZ:availability_zone          |                                                            |
+| OS-EXT-SRV-ATTR:host                 | None                                                       |
+| OS-EXT-SRV-ATTR:hypervisor_hostname  | None                                                       |
+| OS-EXT-SRV-ATTR:instance_name        |                                                            |
+| OS-EXT-STS:power_state               | NOSTATE                                                    |
+| OS-EXT-STS:task_state                | scheduling                                                 |
+| OS-EXT-STS:vm_state                  | building                                                   |
+| OS-SRV-USG:launched_at               | None                                                       |
+| OS-SRV-USG:terminated_at             | None                                                       |
+| accessIPv4                           |                                                            |
+| accessIPv6                           |                                                            |
+| addresses                            |                                                            |
+| adminPass                            | JDGgrY2VvTxq                                               |
+| config_drive                         |                                                            |
+| created                              | 2024-08-15T02:21:57Z                                       |
+| flavor                               | Xlarge (7)                                                 |
+| hostId                               |                                                            |
+| id                                   | d8226b7a-15ed-44fe-9537-3d2394ff7e3d                       |
+| image                                | Ubuntu_24.04_server (e98c750f-05bb-4f7e-a1d4-49bc61a5c514) |
+| key_name                             | None                                                       |
+| name                                 | server                                                     |
+| os-extended-volumes:volumes_attached | []                                                         |
+| progress                             | 0                                                          |
+| project_id                           | 03ba6df76733434aa11ca7583ec1bfed                           |
+| properties                           |                                                            |
+| security_groups                      | name='default'                                             |
+| status                               | BUILD                                                      |
+| updated                              | 2024-08-15T02:21:57Z                                       |
+| user_id                              | ca059c109c06430db7a7bbafd96b74cb                           |
++--------------------------------------+------------------------------------------------------------+
+root@aio1-utility-container-677f5c55:/# openstack volume create \
+  --size 160 \
+  --bootable volume
++---------------------+--------------------------------------+
+| Field               | Value                                |
++---------------------+--------------------------------------+
+| attachments         | []                                   |
+| availability_zone   | nova                                 |
+| bootable            | false                                |
+| consistencygroup_id | None                                 |
+| created_at          | 2024-08-15T02:23:21.277165           |
+| description         | None                                 |
+| encrypted           | False                                |
+| id                  | 8896d59e-0be4-4e92-b885-ed5200864a8b |
+| migration_status    | None                                 |
+| multiattach         | False                                |
+| name                | volume                               |
+| properties          |                                      |
+| replication_status  | None                                 |
+| size                | 160                                  |
+| snapshot_id         | None                                 |
+| source_volid        | None                                 |
+| status              | creating                             |
+| type                | __DEFAULT__                          |
+| updated_at          | None                                 |
+| user_id             | ca059c109c06430db7a7bbafd96b74cb     |
++---------------------+--------------------------------------+
+root@aio1-utility-container-677f5c55:/# openstack server add volume
+  server \
+  volume \
+  --device /dev/vda
+usage: openstack server add volume [-h] [-f {json,shell,table,value,yaml}] [-c COLUMN] [--noindent] [--prefix PREFIX]
+                                   [--max-width <integer>] [--fit-width] [--print-empty] [--device <device>] [--tag <tag>]
+                                   [--enable-delete-on-termination | --disable-delete-on-termination]
+                                   <server> <volume>
+openstack server add volume: error: the following arguments are required: <server>, <volume>
+bash: server: command not found
+root@aio1-utility-container-677f5c55:/# openstack server add volume server volume --device /dev/vda
++-----------------------+--------------------------------------+
+| Field                 | Value                                |
++-----------------------+--------------------------------------+
+| ID                    | 8896d59e-0be4-4e92-b885-ed5200864a8b |
+| Server ID             | d8226b7a-15ed-44fe-9537-3d2394ff7e3d |
+| Volume ID             | 8896d59e-0be4-4e92-b885-ed5200864a8b |
+| Device                | /dev/vdb                             |
+| Tag                   | None                                 |
+| Delete On Termination | False                                |
++-----------------------+--------------------------------------+
+root@aio1-utility-container-677f5c55:/# 
+```
