@@ -497,3 +497,64 @@ root@aio1-utility-container-677f5c55:/# openstack server add volume server volum
 +-----------------------+--------------------------------------+
 root@aio1-utility-container-677f5c55:/# 
 ```
+# Eliminar la instancia donde se instalo ubuntu y crear una nueva imagen a partir del volumen creado
+```shell
+root@aio1-utility-container-677f5c55:/# openstack server delete server
+root@aio1-utility-container-677f5c55:/# openstack volume list
++--------------------------------------+--------+----------------+------+-------------+
+| ID                                   | Name   | Status         | Size | Attached to |
++--------------------------------------+--------+----------------+------+-------------+
+| 8896d59e-0be4-4e92-b885-ed5200864a8b | volume | available      |  160 |             |
+| 320dd4d9-1892-4003-9687-bac28516b64d |        | error_deleting |   40 |             |
+| ad9e53b1-5833-4446-b8f3-7b35949a6924 |        | error_deleting |   40 |             |
++--------------------------------------+--------+----------------+------+-------------+
+root@aio1-utility-container-677f5c55:/# openstack image create --volume volume ubuntuserver24.04
++---------------------+--------------------------------------+
+| Field               | Value                                |
++---------------------+--------------------------------------+
+| container_format    | bare                                 |
+| disk_format         | raw                                  |
+| display_description | None                                 |
+| id                  | 8896d59e-0be4-4e92-b885-ed5200864a8b |
+| image_id            | e30a0690-1024-4c24-b9db-3b9481cc1482 |
+| image_name          | ubuntuserver24.04                    |
+| protected           | False                                |
+| size                | 160                                  |
+| status              | uploading                            |
+| updated_at          | 2024-08-15T02:42:10.000000           |
+| visibility          | shared                               |
+| volume_type         | __DEFAULT__                          |
++---------------------+--------------------------------------+
+root@aio1-utility-container-677f5c55:/# openstack image list
++--------------------------------------+---------------------------+--------+
+| ID                                   | Name                      | Status |
++--------------------------------------+---------------------------+--------+
+| a812e55a-a470-42e3-9bf4-20c42d1677af | Ubuntu server 24.04 Qcow2 | active |
+| e98c750f-05bb-4f7e-a1d4-49bc61a5c514 | Ubuntu_24.04_server       | active |
+| e114fe59-bf70-4fa3-86cd-7fbfcbeb551a | Uuntu desktop 22.04       | active |
+| 8fc762be-2f28-4663-a759-2894a87108e8 | cirros 0.5                | active |
+| 920c3a50-0cd9-4e35-b5bc-e94a1696433b | cirros 0.6                | active |
+| ac36dc1a-7dd8-40b3-b5c0-0bf48e046f6f | ubuntu 2204               | active |
+| f140dcc6-4eb6-4253-8cc5-d94f98550864 | ubuntu 24.04              | active |
+| 799dfb9d-a659-4d61-84c2-06856c32889c | ubuntu 24.04 desktop      | active |
+| f8b0786f-33e7-4147-91ad-4909d3109ccd | ubuntu 24.04 server       | active |
+| e30a0690-1024-4c24-b9db-3b9481cc1482 | ubuntuserver24.04         | saving |
++--------------------------------------+---------------------------+--------+
+root@aio1-utility-container-677f5c55:/# openstack image list
++--------------------------------------+---------------------------+--------+
+| ID                                   | Name                      | Status |
++--------------------------------------+---------------------------+--------+
+| a812e55a-a470-42e3-9bf4-20c42d1677af | Ubuntu server 24.04 Qcow2 | active |
+| e98c750f-05bb-4f7e-a1d4-49bc61a5c514 | Ubuntu_24.04_server       | active |
+| e114fe59-bf70-4fa3-86cd-7fbfcbeb551a | Uuntu desktop 22.04       | active |
+| 8fc762be-2f28-4663-a759-2894a87108e8 | cirros 0.5                | active |
+| 920c3a50-0cd9-4e35-b5bc-e94a1696433b | cirros 0.6                | active |
+| ac36dc1a-7dd8-40b3-b5c0-0bf48e046f6f | ubuntu 2204               | active |
+| f140dcc6-4eb6-4253-8cc5-d94f98550864 | ubuntu 24.04              | active |
+| 799dfb9d-a659-4d61-84c2-06856c32889c | ubuntu 24.04 desktop      | active |
+| f8b0786f-33e7-4147-91ad-4909d3109ccd | ubuntu 24.04 server       | active |
+| e30a0690-1024-4c24-b9db-3b9481cc1482 | ubuntuserver24.04         | saving |
++--------------------------------------+---------------------------+--------+
+root@aio1-utility-container-677f5c55:/# 
+
+```
