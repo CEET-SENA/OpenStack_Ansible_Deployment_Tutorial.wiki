@@ -558,3 +558,7 @@ root@aio1-utility-container-677f5c55:/# openstack image list
 root@aio1-utility-container-677f5c55:/# 
 
 ```
+# Create a VM a partir de una volume
+```shell
+ openstack server create --flavor 2 --volume VOLUME_ID myInstanceFromVolume
+```
