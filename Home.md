@@ -27,7 +27,38 @@ apt-get update
 apt-get dist-upgrade
 reboot
 ```
+# 1. Crearbridge el la interfaz de red con acceso a internet, en este caso enp8s0f0
 
+```shell
+  version: 2
+  renderer: networkd
+  ethernets:
+    eno1:
+      dhcp4: yes
+      routes:
+        - to: 0.0.0.0/0
+          via: 10.57.166.248
+          metric: 0
+    enp8s0f0:
+      dhcp4: no
+  bridges:
+    br-provider:
+      interfaces: [enp8s0f0]
+      addresses: [192.168.23.109/24]
+      gateway4: 192.168.23.1
+      nameservers:
+        addresses:
+          - 8.8.8.8
+          - 8.8.4.4
+      dhcp4: no
+      dhcp6: no
+      routes:
+        - to: 0.0.0.0/0
+          via: 192.168.23.1
+          metric: 0
+
+
+```
 # 2. Bootstrap Ansible con los roles requeridos
 
 ```shell
