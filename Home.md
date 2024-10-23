@@ -410,16 +410,7 @@ root@aio1-utility-container-677f5c55:/# openstack volume create \
 | updated_at          | None                                 |
 | user_id             | ca059c109c06430db7a7bbafd96b74cb     |
 +---------------------+--------------------------------------+
-root@aio1-utility-container-677f5c55:/# openstack server add volume
-  server \
-  volume \
-  --device /dev/vda
-usage: openstack server add volume [-h] [-f {json,shell,table,value,yaml}] [-c COLUMN] [--noindent] [--prefix PREFIX]
-                                   [--max-width <integer>] [--fit-width] [--print-empty] [--device <device>] [--tag <tag>]
-                                   [--enable-delete-on-termination | --disable-delete-on-termination]
-                                   <server> <volume>
-openstack server add volume: error: the following arguments are required: <server>, <volume>
-bash: server: command not found
+
 root@aio1-utility-container-677f5c55:/# openstack server add volume server volume --device /dev/vda
 +-----------------------+--------------------------------------+
 | Field                 | Value                                |
