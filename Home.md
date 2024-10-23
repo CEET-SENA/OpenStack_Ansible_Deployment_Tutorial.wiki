@@ -498,3 +498,20 @@ root@aio1-utility-container-677f5c55:/#
 ```shell
  openstack server create --flavor 2 --volume VOLUME_ID myInstanceFromVolume
 ```
+# If nova compute is down then you need to
+```shell
+root@aio1-utility-container-878241c6:/# openstack compute service list
++--------------------------------------+----------------+----------------------------------+----------+---------+-------+----------------------------+
+| ID                                   | Binary         | Host                             | Zone     | Status  | State | Updated At                 |
++--------------------------------------+----------------+----------------------------------+----------+---------+-------+----------------------------+
+| 9b6c8345-078f-47d8-8536-883b29000e1b | nova-conductor | aio1-nova-api-container-25da4593 | internal | enabled | up    | 2024-10-23T02:32:43.000000 |
+| 777f3b46-1867-4b4e-ad47-a8c6bbc5976b | nova-scheduler | aio1-nova-api-container-25da4593 | internal | enabled | up    | 2024-10-23T02:32:42.000000 |
+| c999b8c8-55d0-4257-8692-73e6347b0973 | nova-compute   | aio1                             | nova     | enabled | down  | 2024-10-22T03:05:01.000000 |
++--------------------------------------+----------------+----------------------------------+----------+---------+-------+----------------------------+
+```
+```shell
+sudo su
+cd /opt/openstack-ansible/playbooks
+openstack-ansible os-nova-install.yml
+
+```
