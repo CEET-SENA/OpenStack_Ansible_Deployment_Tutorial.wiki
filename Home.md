@@ -452,21 +452,7 @@ root@aio1-utility-container-677f5c55:/# openstack image create --volume volume u
 | visibility          | shared                               |
 | volume_type         | __DEFAULT__                          |
 +---------------------+--------------------------------------+
-root@aio1-utility-container-677f5c55:/# openstack image list
-+--------------------------------------+---------------------------+--------+
-| ID                                   | Name                      | Status |
-+--------------------------------------+---------------------------+--------+
-| a812e55a-a470-42e3-9bf4-20c42d1677af | Ubuntu server 24.04 Qcow2 | active |
-| e98c750f-05bb-4f7e-a1d4-49bc61a5c514 | Ubuntu_24.04_server       | active |
-| e114fe59-bf70-4fa3-86cd-7fbfcbeb551a | Uuntu desktop 22.04       | active |
-| 8fc762be-2f28-4663-a759-2894a87108e8 | cirros 0.5                | active |
-| 920c3a50-0cd9-4e35-b5bc-e94a1696433b | cirros 0.6                | active |
-| ac36dc1a-7dd8-40b3-b5c0-0bf48e046f6f | ubuntu 2204               | active |
-| f140dcc6-4eb6-4253-8cc5-d94f98550864 | ubuntu 24.04              | active |
-| 799dfb9d-a659-4d61-84c2-06856c32889c | ubuntu 24.04 desktop      | active |
-| f8b0786f-33e7-4147-91ad-4909d3109ccd | ubuntu 24.04 server       | active |
-| e30a0690-1024-4c24-b9db-3b9481cc1482 | ubuntuserver24.04         | saving |
-+--------------------------------------+---------------------------+--------+
+
 root@aio1-utility-container-677f5c55:/# openstack image list
 +--------------------------------------+---------------------------+--------+
 | ID                                   | Name                      | Status |
