@@ -468,7 +468,6 @@ root@aio1-utility-container-677f5c55:/# openstack image list
 | f8b0786f-33e7-4147-91ad-4909d3109ccd | ubuntu 24.04 server       | active |
 | e30a0690-1024-4c24-b9db-3b9481cc1482 | ubuntuserver24.04         | saving |
 +--------------------------------------+---------------------------+--------+
-root@aio1-utility-container-677f5c55:/# 
 
 ```
 # Create a VM a partir de una volume
